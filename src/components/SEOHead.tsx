@@ -17,6 +17,16 @@ const SEOHead = ({
   const fullUrl = `${baseUrl}${canonicalPath}`;
   const fullOgImage = ogImage.startsWith("http") ? ogImage : `${baseUrl}${ogImage}`;
 
+  // Durante a pré-renderização (Node, sem window) o useEffect não roda.
+  // Deixamos os dados num global para scripts/prerender.mjs gravar o <head>
+  // certo no HTML estático de cada rota — sem isso, buscadores e prévias de
+  // link (WhatsApp, Instagram) recebiam o título e a descrição da home.
+  if (typeof window === "undefined") {
+    (globalThis as Record<string, unknown>).__SEO_HEAD__ = {
+      title, description, url: fullUrl, image: fullOgImage,
+    };
+  }
+
   useEffect(() => {
     // Update document title
     document.title = title;

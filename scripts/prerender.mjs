@@ -40,8 +40,31 @@ if (!template.includes(MARCADOR)) {
 
 let falhas = 0;
 
+// Grava no <head> o título, descrição, canonical e OG que o <SEOHead> da rota
+// declarou durante o render (ver src/components/SEOHead.tsx).
+const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function aplicarHead(html, seo) {
+  if (!seo) return html;
+  const url = new URL(seo.url).href;
+  const troca = (re, valor) => { html = html.replace(re, (_m, a, b) => `${a}${esc(valor)}${b}`); };
+  troca(/(<title>)[^<]*(<\/title>)/, seo.title);
+  troca(/(<meta name="title" content=")[^"]*(")/, seo.title);
+  troca(/(<meta name="description" content=")[^"]*(")/, seo.description);
+  troca(/(<link rel="canonical" href=")[^"]*(")/, url);
+  troca(/(<meta property="og:url" content=")[^"]*(")/, url);
+  troca(/(<meta property="og:title" content=")[^"]*(")/, seo.title);
+  troca(/(<meta property="og:description" content=")[^"]*(")/, seo.description);
+  troca(/(<meta property="og:image" content=")[^"]*(")/, seo.image);
+  troca(/(<meta name="twitter:url" content=")[^"]*(")/, url);
+  troca(/(<meta name="twitter:title" content=")[^"]*(")/, seo.title);
+  troca(/(<meta name="twitter:description" content=")[^"]*(")/, seo.description);
+  troca(/(<meta name="twitter:image" content=")[^"]*(")/, seo.image);
+  return html;
+}
+
 for (const rota of ROTAS) {
   try {
+    globalThis.__SEO_HEAD__ = undefined;
     const appHtml = await render(rota);
 
     // Trava de segurança: HTML nunca deve conter byte nulo. Se aparecer,
@@ -50,7 +73,7 @@ for (const rota of ROTAS) {
       throw new Error("HTML gerado contém byte nulo (\\u0000)");
     }
 
-    const html = template.replace(MARCADOR, `<div id="root">${appHtml}</div>`);
+    const html = aplicarHead(template, globalThis.__SEO_HEAD__).replace(MARCADOR, `<div id="root">${appHtml}</div>`);
 
     // Gravamos DUAS cópias de cada rota. Motivo: o Cloudflare Pages, ao
     // receber /analise-estrutural, só encontra dist/analise-estrutural/
