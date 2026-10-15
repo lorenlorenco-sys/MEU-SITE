@@ -1,5 +1,5 @@
 /* ──────────────────────────────────────────────────────────────────────────
-   MENTORIA MULHER INTEIRA — página de vendas (Turma 1)
+   MENTORIA MULHER INTEIRA — página de vendas (vendida por turmas)
 
    Rota: /mentoriamulherinteira
 
@@ -27,11 +27,13 @@ const IMG = {
   heroMobile:  "/images/mentoria-mulher-inteira-hero-mobile.webp",
   capa:        "/images/caderno-travessia-capa.webp",
   capaMobile:  "/images/caderno-travessia-capa-mobile.webp",
-  encontros:   "/images/mentoria-8-encontros.webp",
   selo:        "/images/mentoria-selo-mobile.webp",
   loren:       "/images/loren-mentoria.webp",
   lorenMobile: "/images/loren-mentoria-mobile.webp",
 };
+
+/* Turma em venda. Para abrir a próxima, troque só este número. */
+const TURMA = 2;
 
 const CTA_URL = WA_GERAL;
 const BASE_URL = "https://www.lorenlorenco.com.br";
@@ -40,9 +42,8 @@ const PATH = "/mentoriamulherinteira";
 const SEO = {
   // 55 caracteres
   title: "Mentoria para Mulheres | Mulher Inteira · Loren Lorenço",
-  // 153 caracteres
   description:
-    "Mentoria para mulheres que repetem padrões emocionais e se abandonam nas relações. 2 meses, 8 encontros ao vivo e encontro individual. Vagas limitadas.",
+    "Mentoria para mulheres: 2 meses e 8 encontros on-line ao vivo para compreender sua história, reconhecer padrões emocionais e se reconectar com quem você é.",
 };
 
 /* ── Paleta — card dos oito encontros + capa do Caderno ─────────────────── */
@@ -169,7 +170,7 @@ const Oferta = ({ light = false, center = false }: { light?: boolean; center?: b
     className={`text-[13px] leading-relaxed ${center ? "text-center" : ""}`}
     style={{ fontFamily: sans, color: light ? "rgba(241,233,214,0.72)" : C.sage }}
   >
-    Turma 1 · Vagas limitadas · R$ 697 à vista ou 4x de R$ 174,25 sem juros
+    Turma {TURMA} · R$ 697 à vista ou 4x de R$ 174,25 sem juros
   </p>
 );
 
@@ -228,105 +229,188 @@ const Txt = ({ children, light = false, className = "" }: {
 
 const MOMENTOS = [
   {
-    t: "Você está vivendo uma dor",
-    d: "Um relacionamento difícil, um conflito, um término ou uma situação que continua se repetindo. Você sabe que algo precisa mudar, mas não consegue organizar sozinha por onde começar.",
+    t: "Você está vivendo uma dor emocional",
+    d: [
+      "Talvez esteja enfrentando conflitos nos relacionamentos, sentimentos de rejeição, medo de abandono, dependência emocional ou situações que continuam se repetindo.",
+      "Você percebe que algo precisa mudar, mas ainda não compreende por que certas experiências se repetem ou por onde começar.",
+    ],
   },
   {
-    t: "Sua vida funciona — mas custa caro emocionalmente",
-    d: "Você trabalha, cuida, resolve e segue. Ninguém de fora percebe um problema, mas você sente o quanto se cobra, se adapta e se deixa para depois.",
+    t: "Sua vida funciona, mas você sente que está ficando para trás",
+    d: [
+      "Você trabalha, cuida, resolve, organiza e atende às necessidades de todos.",
+      "Por fora, parece que está tudo bem.",
+      "Mas, por dentro, existe a sensação de estar distante de si mesma.",
+      "Você se acostumou tanto a cumprir funções que já não sabe ao certo o que deseja, do que precisa ou quem é quando não está cuidando de alguma coisa.",
+    ],
   },
   {
     t: "Você chegou a um ponto de virada",
-    d: "Uma fase está terminando ou uma nova está começando. E você não quer atravessar essa mudança levando os mesmos medos, vínculos e formas de se abandonar.",
+    d: [
+      "Talvez esteja atravessando um término, uma mudança profissional, uma nova fase da maternidade, um recomeço ou simplesmente um momento em que as antigas respostas já não fazem sentido.",
+      "Você não quer continuar levando os mesmos medos, culpas e padrões para os próximos capítulos da sua vida.",
+    ],
   },
 ];
 
-const MUDANCAS = [
-  "Reconhecer seus padrões emocionais antes de agir no automático.",
-  "Diferenciar o que realmente pertence a você daquilo que aprendeu a carregar.",
-  "Compreender por que certas situações ativam reações tão intensas.",
-  "Perceber quais formas de proteção ainda são necessárias — e quais passaram a aprisionar você.",
-  "Colocar limites sem se abandonar depois pela culpa.",
-  "Reconhecer seus desejos para além das expectativas e dos papéis.",
-  "Fazer escolhas cada vez mais coerentes com a mulher que você é hoje.",
+const APRENDEU = [
+  "A ser forte quando precisava de acolhimento.",
+  "A cuidar quando também precisava ser cuidada.",
+  "A compreender os outros antes mesmo de aprender a reconhecer suas próprias necessidades.",
 ];
 
-/* O verbo de cada encontro substitui a lista "Primeiro você se reconhece…"
-   que antes vinha solta acima dos cards — mesma ideia, metade do espaço. */
+const MULHERES = [
+  "A mulher que controla tudo talvez tenha aprendido que não podia confiar.",
+  "A mulher que agrada talvez tenha aprendido que desagradar colocava seus vínculos em risco.",
+  "A mulher que sustenta todos talvez tenha encontrado na responsabilidade uma maneira de se sentir necessária.",
+];
+
+const PODE = [
+  "Pode amar e estabelecer limites.",
+  "Pode cuidar de outras pessoas sem se abandonar.",
+  "Pode reconhecer suas feridas sem fazer delas a definição de quem você é.",
+  "Pode acolher sua história e, ao mesmo tempo, assumir uma posição mais consciente diante do presente.",
+];
+
+const MOVIMENTOS = [
+  {
+    k: "Reconhecer",
+    t: "Compreender a história que vive em você",
+    d: [
+      "Olhar para suas experiências, necessidades emocionais, vínculos, feridas e padrões de comportamento.",
+      "Reconhecer como sua história participa da mulher que você é hoje, especialmente nas relações, nas escolhas e na maneira como se percebe.",
+    ],
+  },
+  {
+    k: "Integrar",
+    t: "Construir uma relação mais consciente consigo mesma",
+    d: [
+      "Compreender suas emoções, contradições, defesas e necessidades, sem precisar negar ou rejeitar partes de si.",
+      "Aproximar aquilo que você pensa, sente, deseja e faz, reconhecendo os conflitos que aparecem nesse caminho.",
+    ],
+  },
+  {
+    k: "Sustentar",
+    t: "Desenvolver uma posição emocional mais adulta",
+    d: [
+      "Aprender a reconhecer seus limites, considerar suas necessidades, fazer escolhas mais conscientes e construir vínculos sem precisar abrir mão da própria identidade.",
+      "Porque perceber um padrão é importante, mas nem sempre é suficiente para conseguir agir de outra maneira.",
+    ],
+  },
+];
+
 const ENCONTROS = [
-  { n: "01", icone: "espelho", passo: "Você se reconhece",
-    t: "O espelho: quem sou eu?",
-    d: "Identidade, persona e papéis assumidos. Quem você aprendeu a ser, quem é hoje e quem deseja se permitir ser." },
-  { n: "02", icone: "broto", passo: "Reconhece o que foi ferido",
-    t: "A menina que ainda caminha comigo",
-    d: "Necessidades emocionais, acolhimento e desamparo, rejeição e vergonha — e as situações em que antigas feridas ainda participam da mulher adulta." },
-  { n: "03", icone: "raiz", passo: "Compreende de onde veio",
-    t: "Minhas raízes",
-    d: "Pai, mãe, figuras de cuidado e pertencimento. O que recebi, o que carreguei e o que escolho continuar levando." },
-  { n: "04", icone: "escudo", passo: "Percebe quem precisou se tornar",
-    t: "A mulher que precisei me tornar",
-    d: "Controle, hiperindependência, perfeccionismo e excesso de responsabilidade: o que essas proteções tornaram possível — e o preço de não conseguir mais sair delas." },
-  { n: "05", icone: "lacos", passo: "Enxerga o que ainda repete",
-    t: "Os caminhos que se repetem",
-    d: "Padrões de vínculo, gatilhos e respostas automáticas. Reconhecer o ciclo cedo o suficiente para que uma escolha diferente possa existir." },
-  { n: "06", icone: "sol", passo: "Aprende a ocupar seu lugar",
-    t: "O meu lugar",
-    d: "Valor pessoal, limites, culpa e posicionamento. Permanecer ao seu lado sem precisar romper consigo para preservar o vínculo com o outro." },
-  { n: "07", icone: "lua", passo: "Recupera seu desejo",
-    t: "A mulher que ainda deseja nascer",
-    d: "Desejo, prazer, criatividade e recomeços. A pergunta deixa de ser apenas “o que aconteceu comigo?” e passa a ser “o que quero construir a partir daqui?”." },
-  { n: "08", icone: "espiral", passo: "Integra todas essas partes",
-    t: "O tear da Mulher Inteira",
-    d: "Quem fui, quem precisei me tornar, quem sou e quem desejo gestar. O que quero continuar sustentando depois dessa travessia." },
+  { n: "01", icone: "espelho",
+    t: "O Espelho", sub: "quem sou eu para além dos meus papéis?",
+    d: ["Um convite para olhar para a própria identidade, reconhecer os papéis que você ocupa e perceber o quanto sua imagem de si pode estar vinculada às expectativas externas."],
+    p: "Quem sou eu quando não estou tentando corresponder ao que esperam de mim?" },
+  { n: "02", icone: "broto",
+    t: "A Criança que Fui", sub: "necessidades, feridas e vínculos",
+    d: [
+      "Vamos explorar como experiências da infância, necessidades emocionais não atendidas e formas precoces de adaptação podem influenciar a vida adulta.",
+      "Abordaremos temas como abandono, rejeição, reconhecimento, pertencimento e segurança emocional.",
+    ],
+    p: "O que a criança que fui aprendeu que a mulher adulta ainda repete?" },
+  { n: "03", icone: "raiz",
+    t: "Minhas Raízes", sub: "pertencimento e histórias herdadas",
+    d: ["Uma reflexão sobre família, referências afetivas, modelos de relacionamento, lealdades e expectativas que participam da construção da nossa identidade."],
+    p: "O que da minha história eu continuo carregando sem perceber?" },
+  { n: "04", icone: "escudo",
+    t: "A Mulher que Precisei me Tornar", sub: "adaptação e sobrevivência",
+    d: [
+      "Vamos reconhecer as posições emocionais construídas ao longo da vida: a mulher que sustenta tudo, a que se adapta para preservar os vínculos e a que tenta controlar para se sentir segura.",
+      "Compreenderemos a função desses mecanismos e como podem continuar atuando no presente.",
+    ],
+    p: "O que precisei me tornar para atravessar minha história — e o que já não preciso continuar sendo?" },
+  { n: "05", icone: "sol",
+    t: "Identidade e Valor", sub: "quem eu sou e quanto me reconheço",
+    d: ["Um olhar para a autoestima, o valor pessoal, a necessidade de validação, a autocobrança e a distância entre a identidade que você apresenta ao mundo e aquilo que vive internamente."],
+    p: "Quanto do meu valor ainda depende do reconhecimento dos outros?" },
+  { n: "06", icone: "lacos",
+    t: "Limites e Posicionamento", sub: "aprender a ocupar o próprio lugar",
+    d: ["Vamos trabalhar as dificuldades de dizer não, o medo de decepcionar, a culpa, os conflitos e a tendência a abrir mão de si para preservar relações."],
+    p: "O que acontece dentro de mim quando preciso me escolher e alguém pode não gostar?" },
+  { n: "07", icone: "lua",
+    t: "Desejos, Escolhas e Autoria", sub: "a mulher que desejo ser",
+    d: ["Uma oportunidade de reconhecer desejos que foram adiados, questionar escolhas automáticas e olhar para possibilidades mais coerentes com o momento presente."],
+    p: "Se eu não precisasse continuar repetindo minha história, o que escolheria construir?" },
+  { n: "08", icone: "espiral",
+    t: "Mulher Inteira", sub: "integrar a história e sustentar novos movimentos",
+    d: [
+      "Um encontro de integração das compreensões construídas ao longo da jornada.",
+      "Vamos revisitar percepções importantes, reconhecer os movimentos iniciados e refletir sobre como dar continuidade a uma relação mais consciente consigo mesma.",
+    ],
+    p: "Como posso continuar ao meu lado enquanto minha vida se transforma?" },
+];
+
+const RECURSOS = [
+  ["Gravações dos encontros", "Você poderá assistir novamente às aulas, retomar uma reflexão importante ou acompanhar o conteúdo quando não puder participar ao vivo."],
+  ["Resumos de cada encontro", "Após as aulas, você terá materiais organizados com os principais temas, conceitos e reflexões trabalhados."],
+  ["Caderno de Travessia", "Um material autoral com exercícios, perguntas e espaços de registro que ajudam a aproximar os conteúdos da sua própria experiência."],
+  ["Grupo exclusivo de participantes", "Um espaço para orientações, avisos e continuidade das reflexões durante o período da mentoria."],
+];
+
+const PARA_QUEM = [
+  "Sente que se perdeu de si em meio aos relacionamentos, à maternidade, ao trabalho ou às responsabilidades.",
+  "Percebe que repete padrões emocionais, mesmo quando sabe que eles lhe fazem mal.",
+  "Tem dificuldade de estabelecer limites sem sentir culpa ou medo de rejeição.",
+  "Cuida de todos, mas raramente encontra espaço para reconhecer as próprias necessidades.",
+  "Sente insegurança, autocobrança ou necessidade constante de aprovação.",
+  "Tem dificuldade de reconhecer o próprio valor, mesmo sendo competente e responsável.",
+  "Está atravessando um término, uma mudança, uma transição ou um recomeço.",
+  "Deseja compreender como suas experiências de infância continuam influenciando a vida adulta.",
+  "Quer desenvolver mais autonomia, maturidade emocional e consciência nas relações.",
+  "Sente que chegou o momento de viver com mais coerência entre aquilo que sente, deseja e escolhe.",
 ];
 
 const INCLUIDO = [
-  "2 meses de acompanhamento",
-  "8 encontros semanais, on-line e ao vivo",
-  "1 encontro individual de 1 hora",
-  "Mapa de Consciência Emocional",
-  "Dossiê Individual da Mulher Inteira",
-  "Caderno de Travessia autoral (40 páginas)",
-  "Testes e exercícios entre os encontros",
-  "Materiais complementares",
-  "Gravações disponíveis durante a mentoria",
+  "Acesso às gravações dos encontros durante a mentoria.",
+  "Resumos dos conteúdos de cada aula.",
+  "Caderno de Travessia com exercícios e reflexões.",
+  "Materiais complementares disponibilizados ao longo do percurso.",
+  "Grupo exclusivo de participantes.",
 ];
 
-const PARTES = [
-  "A menina que foi",
-  "A mulher que precisou aprender a sobreviver",
-  "A mulher que dá conta",
-  "A mulher que sente medo",
-  "A mulher que deseja",
-  "A mulher que ainda está descobrindo quem quer ser",
-];
-
-/* FAQ pensado em intenção de busca: "o que é", "como funciona",
-   "substitui terapia", "preciso me expor", "preciso estar em crise", "preço". */
 const FAQ = [
   {
-    q: "O que é a Mentoria Mulher Inteira?",
-    a: "É uma mentoria para mulheres, on-line e ao vivo, conduzida pela psicanalista Loren Lorenço. Em dois meses, com um encontro individual e 8 encontros semanais em grupo, você trabalha autoconhecimento, padrões emocionais e de relacionamento, limites, identidade e autoestima.",
+    q: "Preciso estar vivendo uma crise para participar?",
+    a: "Não. A mentoria também é destinada a mulheres que estão em um momento de transição, desejam se conhecer melhor ou percebem que alguns padrões já não fazem sentido, mesmo quando a vida parece estar funcionando normalmente.",
   },
   {
-    q: "Como acontecem os encontros? Eles ficam gravados?",
-    a: "São 8 encontros semanais, on-line e ao vivo, ao longo de dois meses. Antes da jornada coletiva, você tem um encontro individual de 1 hora comigo para construirmos seu ponto de partida. As gravações ficam disponíveis durante o período da mentoria.",
+    q: "Os encontros são ao vivo?",
+    a: "Sim. São oito encontros semanais, on-line e em grupo, ao longo de dois meses.",
+  },
+  {
+    q: "E se eu não conseguir participar de algum encontro?",
+    a: "As aulas são gravadas para que você possa assistir posteriormente ou revisitar os conteúdos. Você também receberá resumos com os principais temas e reflexões trabalhados.",
+  },
+  {
+    q: "Preciso compartilhar minha história com o grupo?",
+    a: "Não. Você será convidada a refletir e participar, mas não precisará expor experiências que não deseja compartilhar. Seu ritmo e seus limites serão respeitados.",
+  },
+  {
+    q: "Preciso já fazer terapia ou conhecer psicologia?",
+    a: "Não. Os conteúdos são apresentados em linguagem acessível e relacionados a situações concretas da vida cotidiana.",
   },
   {
     q: "A mentoria substitui a psicoterapia?",
-    a: "Não. A Mulher Inteira é uma jornada de consciência e desenvolvimento emocional em grupo, com acompanhamento individualizado. Ela não substitui a psicoterapia individual quando ela for necessária. Se você já faz terapia, pode realizar os dois processos ao mesmo tempo.",
+    a: "Não. A Mentoria Mulher Inteira é uma experiência de desenvolvimento e autoconhecimento emocional em grupo. Não substitui avaliação, psicoterapia ou tratamento individual de saúde mental. Se você já realiza psicoterapia, poderá considerar a mentoria como uma atividade complementar ao seu processo.",
   },
   {
-    q: "Vou precisar contar minha história para o grupo?",
-    a: "Não. Você não precisará compartilhar nada que não desejar. Existe um percurso coletivo, mas cada mulher o vive respeitando o próprio tempo e os próprios limites.",
+    q: "Preciso ter lido Mulheres que Correm com os Lobos?",
+    a: "Não. A mentoria é uma jornada independente. Embora dialogue com questões simbólicas e com o projeto Entre Contos & Espelhos, não exige leitura prévia.",
   },
   {
-    q: "E se eu não estiver vivendo uma crise?",
-    a: "Você não precisa estar em crise. A mentoria também foi criada para mulheres que perceberam que algo precisa mudar antes que a vida precise gritar para essa mudança acontecer.",
+    q: "Receberei materiais para acompanhar as aulas?",
+    a: "Sim. O percurso inclui o Caderno de Travessia, resumos dos encontros e materiais complementares.",
+  },
+  {
+    q: "Por quanto tempo terei acesso às gravações?",
+    a: "As gravações ficam disponíveis durante o período de dois meses da mentoria.",
   },
   {
     q: "Qual é o investimento?",
-    a: "Na Turma 1, R$ 697 à vista ou 4x de R$ 174,25 sem juros. As vagas são limitadas para que eu consiga conhecer e acompanhar a jornada de cada participante.",
+    a: "O investimento é de R$ 697,00 à vista ou quatro parcelas de R$ 174,25 sem juros.",
   },
 ];
 
@@ -351,7 +435,7 @@ const JSON_LD = JSON.stringify([
       category: "Paid",
       price: "697.00",
       priceCurrency: "BRL",
-      availability: "https://schema.org/LimitedAvailability",
+      availability: "https://schema.org/InStock",
       url: `${BASE_URL}${PATH}`,
     },
     hasCourseInstance: {
@@ -388,6 +472,8 @@ const MentoriaMulherInteira = () => {
     return () => io.disconnect();
   }, []);
 
+  const card = { backgroundColor: "rgba(255,252,244,0.6)", border: `1px solid ${C.border}` };
+
   return (
     <>
       <SEOHead
@@ -403,9 +489,7 @@ const MentoriaMulherInteira = () => {
         style={{ fontFamily: serif, backgroundColor: C.paper, color: C.forest, contain: "paint" }}
       >
 
-        {/* ─── 1. PRIMEIRA DOBRA ───────────────────────────────────────────
-            Em poucos segundos: problema (H1), transformação e público
-            (subtítulo), duração/formato (linha de chips) e CTA.            */}
+        {/* ─── PRIMEIRA DOBRA ──────────────────────────────────────────── */}
         <section className="flex flex-col lg:flex-row lg:min-h-[92vh]" style={{ backgroundColor: C.forest }}>
 
           {/* Faixa de imagem — só mobile */}
@@ -424,33 +508,54 @@ const MentoriaMulherInteira = () => {
           <div className="flex-1 flex flex-col justify-center px-5 pt-5 pb-10 md:px-12 lg:px-16 xl:px-24 lg:py-20">
             <h1 className="mb-5">
               <span
-                className="block text-[12px] tracking-[0.3em] uppercase mb-3"
+                className="block text-[12px] tracking-[0.3em] uppercase mb-2"
                 style={{ fontFamily: sans, fontWeight: 500, color: C.goldSoft }}
               >
                 Mentoria Mulher Inteira
               </span>
               <span className="sr-only">: </span>
               <span
-                className="block text-[1.9rem] sm:text-4xl xl:text-[3.3rem] leading-[1.08] tracking-tight max-w-2xl"
+                className="block text-lg md:text-xl italic mb-4"
+                style={{ fontFamily: serif, color: C.goldSoft }}
+              >
+                Reconexão feminina, identidade e força emocional.
+              </span>
+              <span className="sr-only"> </span>
+              <span
+                className="block text-[1.9rem] sm:text-4xl xl:text-[3.1rem] leading-[1.08] tracking-tight max-w-2xl"
                 style={{ fontFamily: serif, fontWeight: 500, color: C.cream }}
               >
-                Pare de repetir padrões que fazem você{" "}
-                <em style={{ color: C.goldSoft, fontWeight: 500 }}>se abandonar</em>{" "}
-                para sustentar relações, expectativas e papéis.
+                Você aprendeu a ser tantas mulheres ao longo da vida. Mas quem é você para além da
+                mulher que <em style={{ color: C.goldSoft, fontWeight: 500 }}>precisou se tornar?</em>
               </span>
             </h1>
 
-            <p
-              className="text-base md:text-lg leading-relaxed max-w-xl mb-5"
+            <div
+              className="space-y-3 text-base md:text-lg leading-relaxed max-w-xl mb-5"
               style={{ fontFamily: sans, color: "rgba(241,233,214,0.9)" }}
             >
-              Uma mentoria para mulheres que já entenderam muito sobre si, mas ainda se deixam
-              para depois. Em 2 meses, você compreende de onde vêm seus padrões emocionais,
-              fortalece seus limites e constrói uma relação mais segura com quem você é.
+              <p>
+                Talvez você tenha aprendido a ser forte, a cuidar, a corresponder às expectativas e a
+                sustentar tudo, mesmo quando alguma parte sua precisava de atenção.
+              </p>
+              <p>
+                E, aos poucos, suas necessidades, seus desejos e até sua própria identidade foram
+                ficando em segundo plano.
+              </p>
+              <p>
+                A Mentoria Mulher Inteira é uma jornada de autoconhecimento feminino e desenvolvimento
+                emocional, construída para mulheres que desejam compreender sua história, reconhecer os
+                padrões que se repetem e desenvolver novas formas de se relacionar consigo mesmas e com
+                os outros.
+              </p>
+            </div>
+
+            <p className="lg:hidden text-xl leading-snug italic mb-5" style={{ fontFamily: serif, color: C.goldSoft }}>
+              Integre quem você foi, sustente quem você é e geste quem deseja se tornar.
             </p>
 
             <ul className="flex flex-wrap gap-2 mb-7" aria-label="Formato da mentoria">
-              {["2 meses", "8 encontros semanais ao vivo", "Encontro individual", "On-line"].map((f) => (
+              {["2 meses", "8 encontros on-line ao vivo", "Gravações", "Resumos", "Caderno de Travessia"].map((f) => (
                 <li
                   key={f}
                   className="text-[13px] px-3 py-1.5 rounded-full"
@@ -462,7 +567,7 @@ const MentoriaMulherInteira = () => {
             </ul>
 
             <div ref={heroCta} className="flex flex-col items-stretch sm:items-start gap-3">
-              <Cta label="Quero começar minha travessia" />
+              <Cta label="Quero conhecer a mentoria" />
               <Oferta light />
             </div>
           </div>
@@ -485,195 +590,285 @@ const MentoriaMulherInteira = () => {
               />
             </div>
             <p className="mt-7 text-center text-xl leading-snug" style={{ fontFamily: serif, fontStyle: "italic", color: C.forest }}>
-              Integre quem você foi.<br />
-              Sustente quem você é.<br />
-              <span style={{ color: C.terracota }}>Geste quem deseja se tornar.</span>
+              Integre quem você foi,<br />
+              sustente quem você é<br />
+              <span style={{ color: C.terracota }}>e geste quem deseja se tornar.</span>
             </p>
           </div>
         </section>
 
-        {/* ─── 2. O PROBLEMA ───────────────────────────────────────────── */}
+        {/* ─── 1. ALGUMA COISA PEDINDO ATENÇÃO ─────────────────────────── */}
         <section className="px-5 py-16 md:px-12 md:py-24" style={paperBg()}>
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <Fio />
-            <H2>
-              Talvez o problema não seja que você{" "}
-              <em style={{ color: C.terracota }}>não sabe o que precisa mudar.</em>
+            <H2 className="max-w-3xl">
+              Alguma coisa dentro de você{" "}
+              <em style={{ color: C.terracota }}>está pedindo atenção?</em>
             </H2>
-            <div className="space-y-5 mb-10">
+            <div className="space-y-4 mb-10 max-w-3xl">
+              <Txt>Nem toda mulher procura uma jornada de autoconhecimento porque sua vida está desmoronando.</Txt>
               <Txt>
-                Talvez você já tenha entendido muita coisa sobre si. Mas ainda se percebe repetindo
-                padrões nas relações, cedendo quando gostaria de se posicionar, sentindo culpa ao
-                colocar limites ou assumindo responsabilidades que não deveriam ser só suas.
-              </Txt>
-              <Txt>
-                Talvez você seja aquela mulher que resolve, trabalha, cuida, sustenta e continua
-                funcionando. Mas percebeu que aprendeu a permanecer ao lado de todo mundo —{" "}
-                <strong style={{ color: C.forest, fontWeight: 600 }}>menos de si mesma.</strong>
-              </Txt>
-              <Txt>
-                A Mentoria Mulher Inteira foi criada para mulheres que desejam compreender por que
-                continuam voltando aos mesmos lugares emocionais — e começar a construir respostas
-                diferentes.
+                Algumas chegam pela dor. Outras, pelo cansaço de sustentar tudo. E há aquelas que
+                percebem que chegou o momento de viver de outra maneira.
               </Txt>
             </div>
-            <Destaque>
-              Não apenas entender sua história.{" "}
-              <em style={{ color: C.terracota }}>Aprender a não continuar sendo conduzida por ela.</em>
-            </Destaque>
-          </div>
-        </section>
-
-        {/* ─── 3. PARA QUEM É ──────────────────────────────────────────── */}
-        <section className="px-5 py-16 md:px-12 md:py-24" style={paperBg(true)}>
-          <div className="max-w-5xl mx-auto">
-            <Eyebrow>Para quem é a mentoria</Eyebrow>
-            <H2 className="max-w-2xl">
-              Você pode chegar à Mulher Inteira{" "}
-              <em style={{ color: C.terracota }}>de lugares diferentes</em>
-            </H2>
             <div className="grid md:grid-cols-3 gap-4 md:gap-5 mb-10">
               {MOMENTOS.map((m, i) => (
                 <div
                   key={m.t}
                   className="rounded-sm px-6 py-6"
-                  style={{ backgroundColor: "rgba(255,252,244,0.6)", border: `1px solid ${C.border}`, borderTop: `3px solid ${C.terracota}` }}
+                  style={{ ...card, borderTop: `3px solid ${C.terracota}` }}
                 >
                   <span className="block text-2xl leading-none mb-3" style={{ fontFamily: serif, color: C.gold }}>
                     0{i + 1}
                   </span>
-                  <h3 className="text-[1.4rem] leading-tight mb-2" style={{ fontFamily: serif, fontWeight: 600, color: C.forest }}>
+                  <h3 className="text-[1.4rem] leading-tight mb-3" style={{ fontFamily: serif, fontWeight: 600, color: C.forest }}>
                     {m.t}
                   </h3>
-                  <p className="text-[15px] leading-relaxed" style={{ fontFamily: sans, color: C.sage }}>{m.d}</p>
+                  <div className="space-y-2.5">
+                    {m.d.map((p) => (
+                      <p key={p} className="text-[15px] leading-relaxed" style={{ fontFamily: sans, color: C.sage }}>{p}</p>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
             <Destaque center>
-              Você não precisa esperar a vida desmoronar{" "}
+              Você não precisa esperar que tudo desmorone{" "}
               <em style={{ color: C.terracota }}>para começar a olhar para si.</em>
             </Destaque>
           </div>
         </section>
 
-        {/* ─── 4. A TRANSFORMAÇÃO ──────────────────────────────────────── */}
-        <section className="relative px-5 py-16 md:px-12 md:py-24" style={{ backgroundColor: C.forest }}>
-          <Ramo className="hidden md:block w-32 right-8 bottom-8 opacity-30" color={C.goldSoft} />
-          <div className="max-w-3xl mx-auto relative">
-            <Eyebrow light>A transformação</Eyebrow>
-            <H2 light>
-              O que começa a mudar quando você compreende{" "}
-              <em style={{ color: C.goldSoft }}>o que conduz suas escolhas</em>
+        {/* ─── 2. A MULHER QUE VOCÊ PRECISOU SE TORNAR ─────────────────── */}
+        <section className="px-5 py-16 md:px-12 md:py-24" style={paperBg(true)}>
+          <div className="max-w-3xl mx-auto">
+            <Fio />
+            <H2>
+              A mulher que você precisou se tornar{" "}
+              <em style={{ color: C.terracota }}>também tem uma história</em>
             </H2>
-            <Txt light className="mb-6">Ao longo da jornada, você vai aprender a:</Txt>
-            <ul className="space-y-3.5 mb-12">
-              {MUDANCAS.map((m) => (
-                <li key={m} className="flex items-start gap-3">
-                  <Dot light />
-                  <span className="text-base md:text-[17px] leading-relaxed" style={{ fontFamily: sans, color: C.cream }}>{m}</span>
-                </li>
+            <Txt className="mb-5">Talvez você tenha aprendido muito cedo a não dar trabalho.</Txt>
+            <div className="space-y-2 mb-6 pl-5" style={{ borderLeft: `1px solid ${C.gold}88` }}>
+              {APRENDEU.map((l) => (
+                <p key={l} className="text-[1.3rem] md:text-[1.5rem] leading-snug" style={{ fontFamily: serif, fontStyle: "italic", color: C.forest }}>
+                  {l}
+                </p>
               ))}
-            </ul>
-            <div className="px-6 py-7 rounded-sm" style={{ border: `1px solid ${C.goldSoft}55`, backgroundColor: "rgba(241,233,214,0.05)" }}>
-              <p className="text-[1.4rem] md:text-[1.75rem] leading-snug" style={{ fontFamily: serif, color: C.cream }}>
-                Força emocional não é nunca mais sentir medo, culpa ou insegurança.{" "}
-                <em style={{ color: C.goldSoft }}>É conseguir permanecer ao próprio lado mesmo quando essas emoções aparecem.</em>
-              </p>
             </div>
+            <Txt className="mb-8">
+              E, sem perceber, foi construindo formas de existir que ajudaram você a atravessar
+              situações difíceis.
+            </Txt>
+            <div className="space-y-3 mb-8">
+              {MULHERES.map((l) => (
+                <div key={l} className="rounded-sm px-5 py-4" style={card}>
+                  <p className="text-[1.2rem] md:text-[1.3rem] leading-snug" style={{ fontFamily: serif, color: C.forest }}>{l}</p>
+                </div>
+              ))}
+            </div>
+            <div className="space-y-5 mb-10">
+              <Txt>
+                Esses comportamentos não surgem necessariamente de uma escolha consciente. Muitas
+                vezes, são formas de proteção e adaptação desenvolvidas ao longo da história.
+              </Txt>
+              <Txt>
+                O problema começa quando aquilo que um dia ajudou você a se proteger passa a limitar
+                suas possibilidades de viver.
+              </Txt>
+            </div>
+            <Destaque>
+              Na Mulher Inteira, não vamos combater a mulher que você precisou ser.{" "}
+              <em style={{ color: C.terracota }}>
+                Vamos compreender como ela se constituiu e abrir espaço para aquela que você deseja se tornar.
+              </em>
+            </Destaque>
           </div>
         </section>
 
-        {/* ─── 5. A JORNADA — 8 ENCONTROS ──────────────────────────────── */}
+        {/* ─── 3. O QUE SIGNIFICA SER UMA MULHER INTEIRA ───────────────── */}
         <section className="px-5 py-16 md:px-12 md:py-24" style={paperBg()}>
-          <div className="max-w-6xl mx-auto">
-            <div className="max-w-2xl mb-10">
-              <Eyebrow>A jornada · 8 encontros semanais</Eyebrow>
-              <H2>8 encontros. <em style={{ color: C.terracota }}>Uma única travessia.</em></H2>
-              <Txt>Os encontros não são oito temas separados. Existe uma sequência — cada um prepara o próximo.</Txt>
-            </div>
-
-            <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 lg:gap-14 items-start">
-              {/* Card oficial — desktop (no mobile o texto do card ficaria ilegível) */}
-              <div className="hidden lg:block lg:sticky lg:top-8">
-                <img
-                  src={IMG.encontros}
-                  alt="Card da Mentoria Mulher Inteira com os oito encontros: o espelho, a menina que ainda caminha comigo, minhas raízes, a mulher que precisei me tornar, os caminhos que se repetem, o meu lugar, a mulher que ainda deseja nascer e o tear da Mulher Inteira"
-                  className="w-full h-auto rounded-sm shadow-2xl"
-                  width={760} height={950}
-                  loading="lazy" decoding="async"
-                />
+          <div className="max-w-5xl mx-auto grid md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr] gap-8 md:gap-14 items-start">
+            <img
+              src={IMG.selo}
+              alt="Símbolo da Mentoria Mulher Inteira: duas metades, verde e terracota, costuradas por um fio dourado"
+              className="w-[150px] md:w-full h-auto mx-auto md:sticky md:top-8"
+              width={675} height={1108}
+              loading="lazy" decoding="async"
+            />
+            <div>
+              <Eyebrow>O conceito</Eyebrow>
+              <H2>O que significa ser uma <em style={{ color: C.terracota }}>Mulher Inteira?</em></H2>
+              <div className="space-y-4 mb-6">
+                <Txt>Ser uma Mulher Inteira não significa ser perfeita.</Txt>
+                <Txt>Não significa deixar de sentir medo, nunca mais sofrer ou aprender a dar conta de tudo sozinha.</Txt>
+                <Txt>
+                  Também não significa apagar o passado, rejeitar sua história ou abandonar partes de si
+                  para construir uma nova identidade.
+                </Txt>
               </div>
-
-              {/* Linha do tempo com fio dourado */}
-              <ol className="relative">
-                <span aria-hidden="true" className="absolute left-[21px] top-3 bottom-3 w-px" style={{ backgroundColor: `${C.gold}66` }} />
-                {ENCONTROS.map((e) => (
-                  <li key={e.n} className="relative flex gap-4 pb-7 last:pb-0">
-                    <span
-                      className="relative z-10 flex items-center justify-center shrink-0 w-11 h-11 rounded-full"
-                      style={{ backgroundColor: C.paper, border: `1px solid ${C.gold}99` }}
-                    >
-                      <Icone nome={e.icone} />
-                    </span>
-                    <div className="pt-0.5">
-                      <p className="text-[11px] tracking-[0.2em] uppercase mb-1" style={{ fontFamily: sans, fontWeight: 500, color: C.terracota }}>
-                        {e.n} · {e.passo}
-                      </p>
-                      <h3 className="text-[1.4rem] md:text-2xl leading-tight mb-1.5" style={{ fontFamily: serif, fontWeight: 600, color: C.forest }}>
-                        {e.t}
-                      </h3>
-                      <p className="text-[15px] leading-relaxed" style={{ fontFamily: sans, color: C.sage }}>{e.d}</p>
-                    </div>
+              <p className="text-[1.4rem] md:text-[1.7rem] leading-snug mb-6" style={{ fontFamily: serif, fontWeight: 600, color: C.forest }}>
+                Ser uma Mulher Inteira é desenvolver a capacidade de reconhecer, acolher e integrar suas
+                diferentes partes{" "}
+                <em style={{ color: C.terracota, fontWeight: 500 }}>sem permanecer limitada por elas.</em>
+              </p>
+              <Txt className="mb-4">É compreender que você pode ser forte e vulnerável.</Txt>
+              <ul className="space-y-2.5 mb-8">
+                {PODE.map((p) => (
+                  <li key={p} className="flex items-start gap-3">
+                    <Dot />
+                    <span className="text-base md:text-[17px] leading-relaxed" style={{ fontFamily: sans, color: C.forest }}>{p}</span>
                   </li>
                 ))}
-              </ol>
+              </ul>
+              <Destaque>
+                Porque maturidade emocional não é deixar de sentir.{" "}
+                <em style={{ color: C.terracota }}>
+                  É aprender a se relacionar com aquilo que sente, sem entregar a direção da própria vida
+                  aos medos, às culpas e aos padrões que um dia precisou desenvolver.
+                </em>
+              </Destaque>
             </div>
           </div>
         </section>
 
-        {/* ─── FRASE DE TRANSIÇÃO ──────────────────────────────────────── */}
-        <section className="px-5 py-14 md:py-20" style={{ backgroundColor: C.forestDk }}>
-          <Fio light center />
-          <p className="text-[1.6rem] md:text-[2.2rem] leading-snug text-center max-w-3xl mx-auto" style={{ fontFamily: serif, color: C.cream }}>
-            Ser inteira não é apagar nenhuma das mulheres que você já foi.{" "}
-            <em style={{ color: C.goldSoft }}>É não deixar que apenas uma delas conduza toda a sua vida.</em>
-          </p>
+        {/* ─── 4. RECONHECER, INTEGRAR E SUSTENTAR ─────────────────────── */}
+        <section className="relative px-5 py-16 md:px-12 md:py-24" style={{ backgroundColor: C.forest }}>
+          <Ramo className="hidden md:block w-32 right-8 bottom-8 opacity-30" color={C.goldSoft} />
+          <div className="max-w-5xl mx-auto relative">
+            <Eyebrow light>A jornada</Eyebrow>
+            <H2 light className="max-w-3xl">
+              Uma jornada para{" "}
+              <em style={{ color: C.goldSoft }}>reconhecer, integrar e sustentar</em>
+            </H2>
+            <Txt light className="mb-10 max-w-2xl">
+              A Mentoria Mulher Inteira foi construída sobre três movimentos que se complementam.
+            </Txt>
+            <div className="grid md:grid-cols-3 gap-4 md:gap-5 mb-12">
+              {MOVIMENTOS.map((m) => (
+                <div
+                  key={m.k}
+                  className="rounded-sm px-6 py-7"
+                  style={{ border: `1px solid ${C.goldSoft}55`, backgroundColor: "rgba(241,233,214,0.05)" }}
+                >
+                  <p className="text-[12px] tracking-[0.28em] uppercase mb-3" style={{ fontFamily: sans, fontWeight: 600, color: C.goldSoft }}>
+                    {m.k}
+                  </p>
+                  <h3 className="text-[1.4rem] leading-tight mb-3" style={{ fontFamily: serif, fontWeight: 600, color: C.cream }}>
+                    {m.t}
+                  </h3>
+                  <div className="space-y-2.5">
+                    {m.d.map((p) => (
+                      <p key={p} className="text-[15px] leading-relaxed" style={{ fontFamily: sans, color: "rgba(241,233,214,0.86)" }}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="text-[1.4rem] md:text-[1.75rem] leading-snug max-w-3xl mb-10" style={{ fontFamily: serif, color: C.cream }}>
+              A transformação não acontece apenas quando você compreende sua história,{" "}
+              <em style={{ color: C.goldSoft }}>mas também quando começa a construir e sustentar novas respostas diante da vida.</em>
+            </p>
+            <Cta label="Quero iniciar minha travessia" className="w-full sm:w-auto" />
+          </div>
         </section>
 
-        {/* ─── 6. ACOMPANHAMENTO INDIVIDUAL ────────────────────────────── */}
+        {/* ─── 5. OS OITO ENCONTROS ────────────────────────────────────── */}
+        <section className="px-5 py-16 md:px-12 md:py-24" style={paperBg()}>
+          <div className="max-w-3xl mx-auto">
+            <Eyebrow>2 meses · 8 encontros</Eyebrow>
+            <H2>O que vamos trabalhar <em style={{ color: C.terracota }}>nos oito encontros?</em></H2>
+            <div className="space-y-4 mb-12">
+              <Txt>Durante dois meses, percorreremos oito territórios de reflexão e desenvolvimento emocional.</Txt>
+              <Txt>
+                Cada encontro aprofunda uma dimensão da sua história e amplia a compreensão de como você
+                se relaciona consigo mesma, com os outros e com a vida.
+              </Txt>
+            </div>
+
+            <ol className="relative">
+              <span aria-hidden="true" className="absolute left-[21px] top-3 bottom-3 w-px" style={{ backgroundColor: `${C.gold}66` }} />
+              {ENCONTROS.map((e) => (
+                <li key={e.n} className="relative flex gap-4 pb-10 last:pb-0">
+                  <span
+                    className="relative z-10 flex items-center justify-center shrink-0 w-11 h-11 rounded-full"
+                    style={{ backgroundColor: C.paper, border: `1px solid ${C.gold}99` }}
+                  >
+                    <Icone nome={e.icone} />
+                  </span>
+                  <div className="pt-0.5 min-w-0">
+                    <p className="text-[11px] tracking-[0.2em] uppercase mb-1" style={{ fontFamily: sans, fontWeight: 500, color: C.terracota }}>
+                      Encontro {e.n}
+                    </p>
+                    <h3 className="text-[1.45rem] md:text-[1.7rem] leading-tight mb-3" style={{ fontFamily: serif, fontWeight: 600, color: C.forest }}>
+                      {e.t}: <span style={{ fontWeight: 400, fontStyle: "italic" }}>{e.sub}</span>
+                    </h3>
+                    <div className="space-y-2.5 mb-4">
+                      {e.d.map((p) => (
+                        <p key={p} className="text-[15px] leading-relaxed" style={{ fontFamily: sans, color: C.sage }}>{p}</p>
+                      ))}
+                    </div>
+                    <div className="rounded-sm px-4 py-3" style={{ ...card, borderLeft: `2px solid ${C.terracota}` }}>
+                      <p className="text-[11px] tracking-[0.18em] uppercase mb-1" style={{ fontFamily: sans, fontWeight: 600, color: C.gold }}>
+                        Pergunta central
+                      </p>
+                      <p className="text-[1.15rem] md:text-[1.25rem] leading-snug italic" style={{ fontFamily: serif, color: C.forest }}>
+                        {e.p}
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ─── 6. COMO FUNCIONA ────────────────────────────────────────── */}
         <section className="px-5 py-16 md:px-12 md:py-24" style={paperBg(true)}>
           <div className="max-w-5xl mx-auto">
             <div className="max-w-3xl">
-              <Eyebrow>Acompanhamento individual</Eyebrow>
-              <H2>
-                É uma jornada coletiva.{" "}
-                <em style={{ color: C.terracota }}>Mas o seu processo não será anônimo.</em>
-              </H2>
-              <Txt className="mb-8">
-                Antes dos encontros em grupo, teremos um encontro individual de 1 hora para eu
-                conhecer a mulher que está chegando: sua história, seu momento atual, seus padrões
-                emocionais, vínculos e os pontos que hoje mais pedem atenção. A partir dele, você recebe:
-              </Txt>
+              <Eyebrow>Como funciona</Eyebrow>
+              <H2>Como funciona a <em style={{ color: C.terracota }}>Mentoria Mulher Inteira?</em></H2>
+              <div className="space-y-4 mb-12">
+                <Txt>A jornada acontece em grupo, em um ambiente de escuta, reflexão e respeito às diferentes histórias.</Txt>
+                <Txt>São oito encontros semanais, on-line e ao vivo, distribuídos ao longo de dois meses.</Txt>
+                <Txt>
+                  Durante os encontros, trabalharemos conteúdos sobre desenvolvimento emocional,
+                  identidade, vínculos, padrões e processos de amadurecimento psíquico, combinando
+                  explicações, reflexões e exercícios.
+                </Txt>
+                <Txt>A proposta não é oferecer respostas prontas sobre o que você deve fazer com sua vida.</Txt>
+                <Txt>É ampliar sua consciência para que você possa compreender melhor suas experiências e construir escolhas próprias.</Txt>
+              </div>
+
+              <h3 className="text-[1.6rem] md:text-[2rem] leading-tight mb-4" style={{ fontFamily: serif, fontWeight: 500, color: C.forest }}>
+                Seu percurso continua <em style={{ color: C.terracota }}>entre os encontros</em>
+              </h3>
+              <div className="space-y-4 mb-8">
+                <Txt>O desenvolvimento emocional não obedece ao ritmo de um calendário.</Txt>
+                <Txt>
+                  Algumas compreensões surgem enquanto estamos conversando. Outras aparecem dias depois,
+                  quando uma situação cotidiana desperta uma percepção diferente.
+                </Txt>
+                <Txt>Por isso, a mentoria oferece recursos para você revisitar os conteúdos e acompanhar seu próprio processo.</Txt>
+              </div>
             </div>
-            <div className="grid md:grid-cols-2 gap-4 md:gap-5 mb-8">
-              {[
-                ["Mapa de Consciência Emocional", "Uma leitura do seu ponto de partida e dos aspectos que precisam ser observados ao longo da jornada."],
-                ["Dossiê Individual da Mulher Inteira", "Um documento com os principais pontos identificados e uma direção inicial para o seu processo."],
-              ].map(([t, d]) => (
-                <div key={t} className="rounded-sm px-6 py-6" style={{ backgroundColor: "rgba(255,252,244,0.6)", border: `1px solid ${C.border}` }}>
-                  <h3 className="text-[1.4rem] leading-tight mb-2" style={{ fontFamily: serif, fontWeight: 600, color: C.forest }}>{t}</h3>
+            <div className="grid sm:grid-cols-2 gap-4 md:gap-5 mb-10">
+              {RECURSOS.map(([t, d]) => (
+                <div key={t} className="rounded-sm px-6 py-6" style={card}>
+                  <h4 className="text-[1.35rem] leading-tight mb-2" style={{ fontFamily: serif, fontWeight: 600, color: C.forest }}>{t}</h4>
                   <p className="text-[15px] leading-relaxed" style={{ fontFamily: sans, color: C.sage }}>{d}</p>
                 </div>
               ))}
             </div>
             <Destaque>
-              Embora atravessemos juntas os mesmos territórios,{" "}
-              <em style={{ color: C.terracota }}>você sabe o que precisa observar na sua própria história.</em>
+              Cada mulher realiza a própria travessia,{" "}
+              <em style={{ color: C.terracota }}>no seu tempo, a partir da sua história.</em>
             </Destaque>
           </div>
         </section>
 
-        {/* ─── 7. CADERNO DE TRAVESSIA — o produto materializado ───────── */}
+        {/* ─── 7. CADERNO DE TRAVESSIA ─────────────────────────────────── */}
         <section className="relative px-5 py-16 md:px-12 md:py-24" style={{ backgroundColor: C.forest }}>
           <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
@@ -704,7 +899,7 @@ const MentoriaMulherInteira = () => {
                 <source media="(min-width: 640px)" srcSet={IMG.capa} />
                 <img
                   src={IMG.capaMobile}
-                  alt="Capa do Caderno de Travessia da Mentoria Mulher Inteira: mulher de olhos fechados diante de um sol dourado, rio, montanhas e folhagens, com a frase “um lugar para registrar o que você compreende, o que você sente e o que começa a fazer diferente”"
+                  alt="Capa do Caderno de Travessia da Mentoria Mulher Inteira: mulher de olhos fechados diante de um sol dourado, rio, montanhas e folhagens"
                   className="relative w-full h-full object-cover rounded-[3px]"
                   style={{ boxShadow: "0 30px 60px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.08)" }}
                   width={640} height={904}
@@ -718,117 +913,110 @@ const MentoriaMulherInteira = () => {
 
             {/* Texto */}
             <div>
-              <Eyebrow light>Material autoral incluso</Eyebrow>
+              <Eyebrow light>O registro da sua jornada</Eyebrow>
               <H2 light className="!mb-3">Caderno de Travessia</H2>
               <p className="text-xl md:text-2xl leading-snug mb-7" style={{ fontFamily: serif, fontStyle: "italic", color: C.goldSoft }}>
-                A sua jornada também terá um lugar para ser registrada.
+                Porque algumas descobertas precisam de um lugar para permanecer.
               </p>
-
-              <div className="flex items-start gap-5 mb-7 py-5" style={{ borderTop: `1px solid ${C.goldSoft}44`, borderBottom: `1px solid ${C.goldSoft}44` }}>
-                <span className="text-6xl md:text-7xl leading-[0.85] shrink-0" style={{ fontFamily: serif, fontWeight: 500, color: C.goldSoft }}>40</span>
-                <p className="text-lg md:text-xl leading-snug" style={{ fontFamily: serif, color: C.cream }}>
-                  páginas para acompanhar aquilo que você começa a{" "}
-                  <em style={{ color: C.goldSoft }}>perceber, compreender e fazer diferente.</em>
-                </p>
+              <div className="space-y-4 mb-8">
+                <Txt light>
+                  Ao longo da Mentoria Mulher Inteira, você terá acesso a um caderno autoral desenvolvido
+                  para acompanhar sua experiência.
+                </Txt>
+                <Txt light>
+                  Nele, poderá registrar percepções, reconhecer situações que despertam determinadas
+                  emoções, refletir sobre seus padrões e acompanhar os movimentos que começam a surgir.
+                </Txt>
+                <Txt light>O caderno não é uma prova, uma obrigação ou um conjunto de respostas certas.</Txt>
+                <Txt light>É um convite para observar a si mesma com mais consciência.</Txt>
+                <Txt light>
+                  Um espaço entre o que foi vivido, o que começa a ser compreendido e aquilo que ainda
+                  está sendo construído.
+                </Txt>
               </div>
-
-              <Txt light className="mb-6">
-                Construído para os dois meses da mentoria, com espaços para reconhecer seu ponto de
-                partida, observar respostas automáticas, construir recursos e registrar o que você
-                deseja continuar levando consigo — até a sua próxima travessia.
-              </Txt>
               <p className="text-[1.4rem] md:text-[1.75rem] leading-snug" style={{ fontFamily: serif, color: C.cream }}>
-                Não é uma apostila.{" "}
-                <em style={{ color: C.goldSoft }}>É o registro da sua travessia.</em>
+                Mais do que um material de apoio,{" "}
+                <em style={{ color: C.goldSoft }}>o Caderno de Travessia será o registro do seu encontro com a própria história.</em>
               </p>
             </div>
           </div>
         </section>
 
-        {/* ─── 8. O QUE ESTÁ INCLUÍDO ──────────────────────────────────── */}
+        {/* ─── 8. PARA QUEM É ──────────────────────────────────────────── */}
         <section className="px-5 py-16 md:px-12 md:py-24" style={paperBg()}>
-          <div className="max-w-4xl mx-auto">
-            <Eyebrow>O que está incluído</Eyebrow>
-            <H2>Tudo o que acompanha <em style={{ color: C.terracota }}>sua travessia</em></H2>
-            <ul className="grid sm:grid-cols-2 gap-x-10 gap-y-3.5 mb-10">
-              {INCLUIDO.map((i) => (
-                <li key={i} className="flex items-start gap-3 pb-3" style={{ borderBottom: `1px solid ${C.border}` }}>
+          <div className="max-w-5xl mx-auto">
+            <div className="max-w-3xl">
+              <Eyebrow>Para quem é a mentoria</Eyebrow>
+              <H2>Para quem é a <em style={{ color: C.terracota }}>Mentoria Mulher Inteira?</em></H2>
+              <Txt className="mb-5">
+                Esta jornada foi pensada para mulheres que desejam aprofundar seu autoconhecimento e
+                desenvolver uma relação mais consciente com suas emoções, sua identidade e seus vínculos.
+              </Txt>
+              <Txt className="mb-6">
+                <strong style={{ color: C.forest, fontWeight: 600 }}>Especialmente para você que:</strong>
+              </Txt>
+            </div>
+            <ul className="grid md:grid-cols-2 gap-x-10 gap-y-3.5 mb-12">
+              {PARA_QUEM.map((p) => (
+                <li key={p} className="flex items-start gap-3 pb-3" style={{ borderBottom: `1px solid ${C.border}` }}>
                   <Dot />
-                  <span className="text-base leading-relaxed" style={{ fontFamily: sans, color: C.forest }}>{i}</span>
+                  <span className="text-base leading-relaxed" style={{ fontFamily: sans, color: C.forest }}>{p}</span>
                 </li>
               ))}
             </ul>
-            <div className="flex justify-center">
-              <Cta label="Quero começar minha travessia" className="w-full sm:w-auto" />
-            </div>
+            <Destaque center>
+              Você não precisa chegar pronta, saber exatamente o que procura{" "}
+              <em style={{ color: C.terracota }}>ou ter todas as respostas.</em>
+            </Destaque>
+            <Txt className="text-center mt-5">A disposição de olhar para si já pode ser um começo.</Txt>
           </div>
         </section>
 
-        {/* ─── 9. ENTRE CONTOS E ESPELHOS ──────────────────────────────── */}
-        <section className="px-5 py-16 md:px-12 md:py-24" style={{ backgroundColor: C.forestDk }}>
+        {/* ─── 9. ENTRE CONTOS & ESPELHOS ──────────────────────────────── */}
+        <section className="px-5 py-16 md:px-12 md:py-24" style={paperBg(true)}>
           <div className="max-w-4xl mx-auto">
-            <Eyebrow light>Entre Contos e Espelhos</Eyebrow>
-            <H2 light>Dos contos para <em style={{ color: C.goldSoft }}>a sua própria história</em></H2>
-            <Txt light className="mb-8 max-w-2xl">
-              Talvez você tenha chegado até aqui pelo Entre Contos e Espelhos. Nos contos, uma imagem,
-              uma personagem ou um símbolo pode fazer você reconhecer algo que já estava vivendo —
-              mesmo sem saber nomear.
-            </Txt>
-            <div className="grid md:grid-cols-2 gap-4 mb-10">
-              <div className="px-6 py-6 rounded-sm" style={{ border: "1px solid rgba(241,233,214,0.16)" }}>
-                <p className="text-2xl" style={{ fontFamily: serif, fontStyle: "italic", color: C.goldSoft }}>O conto oferece o espelho.</p>
+            <Eyebrow>Entre Contos &amp; Espelhos e Mentoria Mulher Inteira</Eyebrow>
+            <H2>Dos contos para <em style={{ color: C.terracota }}>a sua própria história</em></H2>
+            <div className="space-y-4 mb-8 max-w-3xl">
+              <Txt>
+                Os contos, mitos e narrativas simbólicas podem despertar reconhecimentos importantes sobre
+                nossos medos, desejos, conflitos e formas de existir.
+              </Txt>
+              <Txt>
+                No projeto <strong style={{ color: C.forest, fontWeight: 600 }}>Entre Contos &amp; Espelhos</strong>,
+                utilizamos essas histórias como possibilidades de encontro com aspectos do nosso mundo interior.
+              </Txt>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4 mb-8">
+              <div className="px-6 py-6 rounded-sm" style={card}>
+                <p className="text-2xl" style={{ fontFamily: serif, fontStyle: "italic", color: C.forest }}>Os contos oferecem espelhos.</p>
               </div>
-              <div className="px-6 py-6 rounded-sm" style={{ border: `1px solid ${C.goldSoft}66`, backgroundColor: "rgba(212,170,80,0.07)" }}>
-                <p className="text-base leading-relaxed" style={{ fontFamily: sans, color: C.cream }}>
-                  Na Mulher Inteira, começamos a olhar para a mulher que apareceu nele: sua história,
-                  seus vínculos, padrões, formas de proteção, limites e desejos.
-                </p>
+              <div className="px-6 py-6 rounded-sm" style={{ ...card, borderLeft: `2px solid ${C.terracota}` }}>
+                <p className="text-2xl" style={{ fontFamily: serif, fontStyle: "italic", color: C.terracota }}>Mas reconhecer-se é apenas o início.</p>
               </div>
             </div>
-            <Destaque light center>
-              Nos contos você começa a se reconhecer.{" "}
-              <em style={{ color: C.goldSoft }}>Na mentoria começa a travessia para trazer essas partes de volta.</em>
+            <div className="space-y-4 mb-10 max-w-3xl">
+              <Txt>
+                Na <strong style={{ color: C.forest, fontWeight: 600 }}>Mentoria Mulher Inteira</strong>, o olhar
+                se volta de maneira mais aprofundada para a sua própria história.
+              </Txt>
+              <Txt>
+                Para os vínculos que você construiu, os padrões que desenvolveu, as formas como aprendeu a
+                se proteger e as possibilidades que deseja construir.
+              </Txt>
+              <Txt>
+                Você não precisa ter participado do Entre Contos &amp; Espelhos ou conhecer o livro{" "}
+                <em>Mulheres que Correm com os Lobos</em> para fazer parte da mentoria.
+              </Txt>
+            </div>
+            <Destaque center>
+              O conto pode despertar uma pergunta.{" "}
+              <em style={{ color: C.terracota }}>A mentoria oferece um percurso para você se aproximar das suas próprias respostas.</em>
             </Destaque>
           </div>
         </section>
 
-        {/* ─── 10. O CONCEITO ──────────────────────────────────────────── */}
-        <section className="px-5 py-16 md:px-12 md:py-24" style={paperBg(true)}>
-          <div className="max-w-5xl mx-auto grid md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr] gap-8 md:gap-14 items-center">
-            <img
-              src={IMG.selo}
-              alt="Símbolo da Mentoria Mulher Inteira: duas metades, verde e terracota, costuradas por um fio dourado"
-              className="w-[150px] md:w-full h-auto mx-auto"
-              width={675} height={1108}
-              loading="lazy" decoding="async"
-            />
-            <div>
-              <Eyebrow>O conceito</Eyebrow>
-              <H2>Você não precisa <em style={{ color: C.terracota }}>se tornar outra mulher.</em></H2>
-              <Txt className="mb-5">
-                Ser uma Mulher Inteira não significa resolver todas as suas feridas, nunca mais sentir
-                medo, deixar de precisar dos outros — muito menos dar conta de tudo sozinha.
-              </Txt>
-              <p className="text-[1.4rem] md:text-[1.7rem] leading-snug mb-6" style={{ fontFamily: serif, color: C.forest }}>
-                Inteireza é conseguir reconhecer as próprias partes{" "}
-                <em style={{ color: C.terracota }}>sem precisar expulsá-las de si.</em>
-              </p>
-              <ul className="flex flex-wrap gap-2 mb-6">
-                {PARTES.map((p) => (
-                  <li key={p} className="text-[14px] px-3 py-1.5 rounded-full" style={{ fontFamily: sans, color: C.forest, border: `1px solid ${C.border}`, backgroundColor: "rgba(255,252,244,0.55)" }}>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <Txt>
-                Você não precisa escolher apenas uma delas.{" "}
-                <strong style={{ color: C.forest, fontWeight: 600 }}>A travessia é aprender a integrá-las.</strong>
-              </Txt>
-            </div>
-          </div>
-        </section>
-
-        {/* ─── 11. QUEM CONDUZ ─────────────────────────────────────────── */}
+        {/* ─── 10. QUEM CONDUZ ─────────────────────────────────────────── */}
         <section style={{ backgroundColor: C.forestDk }}>
           <div className="flex flex-col lg:flex-row lg:items-stretch">
             <div className="lg:w-[42%]">
@@ -845,24 +1033,43 @@ const MentoriaMulherInteira = () => {
             </div>
             <div className="lg:w-[58%] flex flex-col justify-center px-5 py-14 md:px-12 lg:px-14 lg:py-20">
               <Eyebrow light>Quem conduz</Eyebrow>
-              <H2 light>Quem conduzirá essa jornada</H2>
+              <H2 light className="!mb-2">Quem conduzirá esta jornada?</H2>
+              <p className="text-xl md:text-2xl italic mb-7" style={{ fontFamily: serif, color: C.goldSoft }}>
+                Loren Lorenço — Psicanalista e Psicoterapeuta
+              </p>
               <div className="space-y-4 max-w-xl">
                 <Txt light>
                   <span style={{ color: C.cream }}>
-                    Sou Loren Lorenço, psicanalista e psicoterapeuta, criadora da Clínica do Vínculo e
-                    do Entre Contos e Espelhos.
+                    Sou Loren Lorenço, psicoterapeuta e criadora da Clínica do Vínculo e do projeto Entre
+                    Contos &amp; Espelhos.
                   </span>
                 </Txt>
                 <Txt light>
-                  Há quase seis anos acompanho mulheres na compreensão de suas histórias, vínculos e
-                  padrões emocionais, a partir de uma leitura integrativa que reúne psicanálise,
-                  psicologia complexa, trauma, neurobiologia e desenvolvimento humano.
+                  Meu trabalho é dedicado à compreensão da estrutura emocional, dos padrões de vínculo e das
+                  formas de adaptação que desenvolvemos ao longo da vida.
                 </Txt>
+                <Txt light>
+                  Integro referenciais da psicanálise, psicologia complexa junguiana, desenvolvimento humano
+                  e neurobiologia do trauma para investigar como a história de cada pessoa participa da
+                  construção de sua identidade, de suas escolhas e de seus relacionamentos.
+                </Txt>
+                <Txt light>
+                  Ao longo da minha trajetória clínica, venho acompanhando mulheres que aprenderam a
+                  sustentar muitas responsabilidades, mas que nem sempre encontraram espaço para reconhecer
+                  suas próprias necessidades.
+                </Txt>
+                <Txt light>
+                  Mulheres que funcionam, produzem, cuidam e seguem em frente, mesmo quando uma parte
+                  importante da sua vida emocional permanece sem atenção.
+                </Txt>
+                <Txt light>
+                  Acredito que amadurecer emocionalmente não significa rejeitar nossa história, mas
+                  desenvolver condições de compreendê-la e assumir uma posição mais consciente diante da vida.
+                </Txt>
+                <Txt light>Foi a partir dessa compreensão que nasceu a Mentoria Mulher Inteira.</Txt>
                 <p className="text-[1.3rem] md:text-2xl leading-snug pt-2" style={{ fontFamily: serif, color: C.cream }}>
-                  Meu trabalho não é dizer a você quem deveria se tornar.{" "}
                   <em style={{ color: C.goldSoft }}>
-                    É ajudá-la a compreender o que hoje conduz sua vida, para que suas escolhas deixem
-                    de ser apenas respostas àquilo que um dia aconteceu.
+                    Um espaço para integrar quem fomos, sustentar quem somos e gestar quem desejamos nos tornar.
                   </em>
                 </p>
               </div>
@@ -870,12 +1077,12 @@ const MentoriaMulherInteira = () => {
           </div>
         </section>
 
-        {/* ─── 12. OFERTA ──────────────────────────────────────────────── */}
+        {/* ─── 11. SUA JORNADA + INVESTIMENTO ──────────────────────────── */}
         <section id="oferta" className="px-5 py-16 md:px-12 md:py-24" style={paperBg()}>
           <div className="max-w-2xl mx-auto rounded-sm overflow-hidden" style={{ border: `1px solid ${C.border}`, backgroundColor: "rgba(255,252,244,0.7)" }}>
             <div className="px-6 py-8 text-center" style={{ backgroundColor: C.forest }}>
-              <Eyebrow light center>Sua travessia · Turma 1</Eyebrow>
-              <H2 light center className="!mb-4">Mentoria Mulher Inteira</H2>
+              <Eyebrow light center>Turma {TURMA}</Eyebrow>
+              <H2 light center className="!mb-4">Sua jornada Mulher Inteira</H2>
               <p className="text-lg md:text-xl leading-snug" style={{ fontFamily: serif, fontStyle: "italic", color: C.goldSoft }}>
                 Integre quem você foi. Sustente quem você é.<br className="hidden sm:block" /> Geste quem deseja se tornar.
               </p>
@@ -884,10 +1091,8 @@ const MentoriaMulherInteira = () => {
               <dl className="mb-8">
                 {[
                   ["Duração", "2 meses"],
-                  ["Formato", "On-line e ao vivo"],
-                  ["Encontros", "8 encontros semanais"],
-                  ["Individual", "1 encontro de 1 hora"],
-                  ["Acompanhamento", "Coletivo e individualizado"],
+                  ["Formato", "On-line, em grupo"],
+                  ["Encontros", "8 encontros semanais ao vivo"],
                 ].map(([k, v]) => (
                   <div key={k} className="flex items-baseline justify-between gap-4 py-2.5" style={{ borderBottom: `1px solid ${C.border}` }}>
                     <dt className="text-[12px] tracking-[0.16em] uppercase" style={{ fontFamily: sans, color: C.sage }}>{k}</dt>
@@ -895,29 +1100,46 @@ const MentoriaMulherInteira = () => {
                   </div>
                 ))}
               </dl>
-              <div className="text-center mb-7">
+
+              <p className="text-[12px] tracking-[0.16em] uppercase mb-3" style={{ fontFamily: sans, color: C.sage }}>Inclui</p>
+              <ul className="space-y-2.5 mb-9">
+                {INCLUIDO.map((i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <Dot />
+                    <span className="text-base leading-relaxed" style={{ fontFamily: sans, color: C.forest }}>{i}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="text-center mb-7 pt-7" style={{ borderTop: `1px solid ${C.border}` }}>
+                <p className="text-[12px] tracking-[0.2em] uppercase mb-3" style={{ fontFamily: sans, color: C.gold }}>Investimento</p>
                 <p className="leading-none mb-2" style={{ color: C.forest }}>
-                  <span className="text-5xl md:text-6xl" style={{ fontFamily: serif, fontWeight: 500 }}>R$ 697</span>
+                  <span className="text-5xl md:text-6xl" style={{ fontFamily: serif, fontWeight: 500 }}>R$ 697,00</span>
                   <span className="text-lg ml-1" style={{ fontFamily: serif }}>à vista</span>
                 </p>
-                <p className="text-base" style={{ fontFamily: sans, color: C.sage }}>ou 4x de R$ 174,25 sem juros</p>
+                <p className="text-base mb-5" style={{ fontFamily: sans, color: C.sage }}>
+                  Ou <strong style={{ color: C.forest, fontWeight: 600 }}>4x de R$ 174,25 sem juros</strong>.
+                </p>
+                <Txt className="max-w-md mx-auto">
+                  Um investimento em uma jornada de autoconhecimento, desenvolvimento emocional e construção
+                  de novas possibilidades de se relacionar consigo mesma.
+                </Txt>
               </div>
               <div className="flex flex-col items-stretch gap-4">
-                <Cta label="Quero fazer parte da primeira turma" />
-                <p className="text-[14px] leading-snug text-center" style={{ fontFamily: sans, color: C.sage }}>
-                  <strong style={{ color: C.forest, fontWeight: 600 }}>Vagas limitadas</strong> para que eu consiga
-                  conhecer e acompanhar a jornada de cada participante.
+                <Cta label="Quero saber como participar" />
+                <p className="text-[14px] leading-snug text-center italic" style={{ fontFamily: sans, color: C.sage }}>
+                  Consulte as informações sobre inscrições e disponibilidade de vagas.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ─── 13. PERGUNTAS FREQUENTES ────────────────────────────────── */}
+        {/* ─── 12. PERGUNTAS FREQUENTES ────────────────────────────────── */}
         <section className="px-5 py-16 md:px-12 md:py-24" style={paperBg(true)}>
           <div className="max-w-3xl mx-auto">
             <Fio center />
-            <H2 center>Perguntas frequentes <em style={{ color: C.terracota }}>sobre a mentoria</em></H2>
+            <H2 center>Perguntas frequentes <em style={{ color: C.terracota }}>sobre a Mentoria Mulher Inteira</em></H2>
             <div className="space-y-3">
               {FAQ.map((f) => (
                 <details
@@ -940,23 +1162,32 @@ const MentoriaMulherInteira = () => {
           </div>
         </section>
 
-        {/* ─── 14. ÚLTIMA DOBRA ────────────────────────────────────────── */}
+        {/* ─── 13. ÚLTIMA DOBRA ────────────────────────────────────────── */}
         <section className="relative px-5 py-20 md:px-12 md:py-28" style={{ backgroundColor: C.forest }}>
           <Ramo className="hidden md:block w-28 left-8 top-10 opacity-25" color={C.goldSoft} />
           <div className="max-w-2xl mx-auto text-center relative">
             <Fio light center />
             <H2 light center>
-              Talvez você não precise <em style={{ color: C.goldSoft }}>começar uma vida nova.</em>
+              Talvez você não precise <em style={{ color: C.goldSoft }}>se tornar outra mulher.</em>
             </H2>
-            <Txt light className="mb-8">
-              Talvez precise parar de entrar em cada nova fase carregando automaticamente as mesmas
-              formas de sobreviver à anterior. Você não precisa apagar quem foi para se tornar quem
-              deseja ser.
-            </Txt>
-            <p className="text-[1.35rem] md:text-2xl leading-snug mb-10" style={{ fontFamily: serif, color: C.cream }}>
-              Pode compreender sua história. Reconhecer o que ainda conduz você. Escolher o que deseja
-              continuar levando.{" "}
-              <em style={{ color: C.goldSoft }}>E começar a construir outra maneira de permanecer ao seu próprio lado.</em>
+            <div className="space-y-2 mb-8">
+              <Txt light>Talvez precise, primeiro, reconhecer a história daquela que você já é.</Txt>
+              <Txt light>Compreender o que precisou aprender.</Txt>
+              <Txt light>Acolher aquilo que ainda dói.</Txt>
+              <Txt light>Reconhecer os padrões que continuam se repetindo.</Txt>
+              <Txt light>
+                E descobrir que existem outras maneiras de permanecer nos vínculos, fazer escolhas e
+                ocupar seu lugar na própria vida.
+              </Txt>
+            </div>
+            <div className="text-[1.35rem] md:text-2xl leading-snug mb-10 space-y-1" style={{ fontFamily: serif, color: C.cream }}>
+              <p>A mulher que você foi faz parte da sua história.</p>
+              <p>A mulher que você é merece ser reconhecida.</p>
+              <p><em style={{ color: C.goldSoft }}>E a mulher que deseja se tornar precisa encontrar espaço para existir.</em></p>
+            </div>
+            <Eyebrow light center>Mentoria Mulher Inteira</Eyebrow>
+            <p className="text-lg md:text-xl leading-snug mb-8" style={{ fontFamily: serif, fontStyle: "italic", color: C.goldSoft }}>
+              Integre quem você foi. Sustente quem você é. Geste quem deseja se tornar.
             </p>
             <div className="flex flex-col items-stretch sm:items-center gap-3">
               <Cta label="Quero começar minha travessia" />
@@ -967,7 +1198,7 @@ const MentoriaMulherInteira = () => {
 
         <footer className="px-5 py-10 text-center" style={{ backgroundColor: C.forestDk }}>
           <p className="text-[15px] mb-1" style={{ fontFamily: serif, color: C.goldSoft }}>
-            Loren Lorenço · Clínica do Vínculo
+            Loren Lorenço | Clínica do Vínculo e Feminino
           </p>
           <p className="text-[12px]" style={{ fontFamily: sans, color: "rgba(241,233,214,0.6)" }}>
             © {new Date().getFullYear()} · Todos os direitos reservados
@@ -989,7 +1220,7 @@ const MentoriaMulherInteira = () => {
             className="flex items-center justify-between w-full min-h-[52px] px-5 py-3 rounded-sm"
             style={{ backgroundColor: C.terraBtn, color: C.cream, fontFamily: sans, fontWeight: 600 }}
           >
-            <span className="text-[15px]">Quero participar da Turma 1</span>
+            <span className="text-[15px]">Quero participar da Turma {TURMA}</span>
             <span className="text-[13px] font-normal opacity-90">4x R$ 174,25 →</span>
           </a>
         </div>
